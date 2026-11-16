@@ -3,15 +3,18 @@ import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
 import ProductGrid from '../components/ProductGrid';
 import LoadingSpinner from '../components/LoadingSpinner';
+import ErrorMessage from '../components/ErrorMessage';
 import { getProducts } from '../services/productService';
 
 function HomePage() {
   const [featured, setFeatured] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     getProducts()
       .then((products) => setFeatured(products.slice(0, 4)))
+      .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
 
@@ -27,7 +30,13 @@ function HomePage() {
 
       <section className="section">
         <h2 className="section-title">Featured Drop</h2>
-        {loading ? <LoadingSpinner message="Loading the drop..." /> : <ProductGrid products={featured} />}
+        {loading ? (
+          <LoadingSpinner message="Loading the drop..." />
+        ) : error ? (
+          <ErrorMessage message={error} />
+        ) : (
+          <ProductGrid products={featured} />
+        )}
         <div className="center">
           <Link to="/shop" className="btn">View All Products</Link>
         </div>
