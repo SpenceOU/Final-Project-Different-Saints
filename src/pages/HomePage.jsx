@@ -19,10 +19,10 @@ function HomePage() {
     <>
       <Hero
         title="Different Saints"
-        subtitle="Everyone carries something. Wear the proof."
         ctaText="Shop the Drop"
         ctaLink="/shop"
-        image="/hero.jpg"
+        video="/hero.mp4"
+        poster="/hero-poster.jpg"
       />
 
       <section className="section">
