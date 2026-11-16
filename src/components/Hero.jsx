@@ -1,15 +1,36 @@
 import { Link } from 'react-router-dom';
 
-// Big banner at the top of the home page. "image" is optional.
-function Hero({ title, subtitle, ctaText, ctaLink, image }) {
-  const style = image
-    ? { backgroundImage: `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url(${image})` }
-    : undefined;
+// Big banner at the top of the home page.
+// Pass "video" for a looping background video, or "image" for a still photo.
+function Hero({ title, subtitle, ctaText, ctaLink, image, video, poster }) {
+  const style =
+    image && !video
+      ? { backgroundImage: `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url(${image})` }
+      : undefined;
 
   return (
-    <section className="hero" style={style} data-testid="hero">
+    <section className={`hero ${video ? 'hero-has-video' : ''}`} style={style} data-testid="hero">
+      {video && (
+        <>
+          {/* muted + playsInline are required for autoplay on phones */}
+          <video
+            className="hero-video"
+            src={video}
+            poster={poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            data-testid="hero-video"
+          />
+          <div className="hero-overlay" aria-hidden="true" />
+        </>
+      )}
       <div className="hero-content">
-        <h1 className="hero-title">{title}</h1>
+        {/* The video already shows the DS logo, so the title is hidden visually but kept for screen readers */}
+        <h1 className={video ? 'visually-hidden' : 'hero-title'}>{title}</h1>
         <p className="hero-subtitle">{subtitle}</p>
         <Link to={ctaLink} className="btn btn-light">{ctaText}</Link>
       </div>

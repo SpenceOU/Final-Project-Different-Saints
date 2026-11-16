@@ -42,7 +42,7 @@ No API keys or `.env` file are needed. Both APIs are public.
 
 | Route | Page | What it does |
 | --- | --- | --- |
-| `/` | Home | Hero banner, featured products, brand message |
+| `/` | Home | Looping hero video, featured products, brand message |
 | `/shop` | Shop | All products with search and category filter |
 | `/shop/:handle` | Product Details | Images, color/size picker, quantity, add to cart |
 | `/cart` | Cart | Change quantities, remove items, subtotal |
@@ -56,6 +56,7 @@ No API keys or `.env` file are needed. Both APIs are public.
   - `CartContext`: cart items, item count, subtotal, add/update/remove. Saved in `sessionStorage` so it survives a page refresh.
   - `CurrencyContext`: selected currency, exchange rates, `formatPrice()`
 - **Loading and error states:** spinners while data loads; error message with a Try Again button
+- **Hero video:** muted, looping MP4 with a poster image while it loads (plays inline on iPhones)
 - **Responsive:** mobile-first CSS with breakpoints at 640px (tablet) and 1024px (desktop). 2 → 3 → 4 column product grid and a hamburger menu on small screens.
 
 ## APIs
@@ -81,10 +82,10 @@ No API keys or `.env` file are needed. Both APIs are public.
 npm test
 ```
 
-23 tests in `src/__tests__`:
+24 tests in `src/__tests__`:
 - `products.test.js`: HTML stripping, product normalizing, variant matching
 - `CartContext.test.jsx`: add, combine, update, remove, sessionStorage
-- `Hero.test.jsx`: title, button link, background image
+- `Hero.test.jsx`: title, button link, background image, looping muted video
 - `ProductCard.test.jsx`: renders title/price/image, link, Sold Out tag
 - `Header.test.jsx`: nav links, cart badge from context, mobile menu toggle
 - `ShopPage.test.jsx`: loading → products, search filter, error + retry
@@ -129,7 +130,7 @@ _Screenshots were taken with the sample product data._
 
 - Login with guest, customer, and admin roles plus protected `/account` and `/admin` routes
 - Wishlist saved per user
-- Hero video and real product photos
+- Real photos for every product
 - Checkout that sends the cart to Shopify
 - More tests (currency switching, cart page, routing)
 - Better accessibility and performance checks
