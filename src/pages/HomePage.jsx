@@ -19,7 +19,6 @@ function HomePage() {
     <>
       <Hero
         title="Different Saints"
-        subtitle="Everyone carries something. Wear the proof."
         ctaText="Shop the Drop"
         ctaLink="/shop"
         video="/hero.mp4"

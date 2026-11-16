@@ -31,7 +31,7 @@ function Hero({ title, subtitle, ctaText, ctaLink, image, video, poster }) {
       <div className="hero-content">
         {/* The video already shows the DS logo, so the title is hidden visually but kept for screen readers */}
         <h1 className={video ? 'visually-hidden' : 'hero-title'}>{title}</h1>
-        <p className="hero-subtitle">{subtitle}</p>
+        {subtitle && <p className="hero-subtitle">{subtitle}</p>}
         <Link to={ctaLink} className="btn btn-light">{ctaText}</Link>
       </div>
     </section>
