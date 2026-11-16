@@ -31,7 +31,7 @@ export const fallbackProducts = [
       '<p>This oversized piece blends structure, distress, and intention. A boxy silhouette and heavyweight French terry give it weight and presence, while a YKK brass zipper and ring hardware detail set it apart from anything ordinary. Vintage acid wash and reverse stitching bring contrast to the design, creating a balance between raw and refined.</p><p>Torn by grace.</p>',
     product_type: 'Hoodies',
     images: colors.map((color) => ({
-      src: `/samples/halo-${color.name.toLowerCase()}.svg`
+      src: `/samples/halo-${color.name.toLowerCase()}.jpg`
     })),
     options: [
       { name: 'Color', values: colors.map((c) => c.name) },

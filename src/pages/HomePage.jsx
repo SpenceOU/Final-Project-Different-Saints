@@ -22,6 +22,7 @@ function HomePage() {
         subtitle="Everyone carries something. Wear the proof."
         ctaText="Shop the Drop"
         ctaLink="/shop"
+        image="/hero.jpg"
       />
 
       <section className="section">
