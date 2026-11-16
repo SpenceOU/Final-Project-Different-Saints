@@ -21,3 +21,13 @@ describe('App routing', () => {
     expect(screen.getByText('Your cart is empty.')).toBeInTheDocument();
   });
 });
+
+describe('ScrollToTop', () => {
+  it('scrolls to the top when the app loads a route', () => {
+    window.scrollTo.mockClear();
+    vi.spyOn(productService, 'getProducts').mockResolvedValue([]);
+    window.history.pushState({}, '', '/cart');
+    render(<App />);
+    expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+  });
+});
