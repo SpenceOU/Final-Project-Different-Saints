@@ -43,3 +43,21 @@ describe('ShopPage', () => {
     expect(spy).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('ShopPage URL filters', () => {
+  beforeEach(() => vi.restoreAllMocks());
+
+  it('reads the category from the URL', async () => {
+    vi.spyOn(productService, 'getProducts').mockResolvedValue(products);
+    renderWithProviders(<ShopPage />, { route: '/shop?category=Accessories' });
+    expect(await screen.findByText('Proof Trucker Hat')).toBeInTheDocument();
+    expect(screen.queryByText('Halo Zip Up')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Filter by category')).toHaveValue('Accessories');
+  });
+
+  it('shows a message when nothing matches', async () => {
+    vi.spyOn(productService, 'getProducts').mockResolvedValue(products);
+    renderWithProviders(<ShopPage />, { route: '/shop?q=zzzz' });
+    expect(await screen.findByText('No products match your search.')).toBeInTheDocument();
+  });
+});

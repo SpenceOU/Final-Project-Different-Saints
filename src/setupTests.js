@@ -1,6 +1,9 @@
 import '@testing-library/jest-dom';
 import { vi, beforeEach } from 'vitest';
 
+// jsdom doesn't implement scrolling, so ScrollToTop gets a stub
+window.scrollTo = vi.fn();
+
 // Tests should never call real APIs. Every fetch returns fake exchange rates.
 beforeEach(() => {
   globalThis.fetch = vi.fn(() =>

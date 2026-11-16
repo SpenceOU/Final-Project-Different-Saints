@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import ProductGrid from '../components/ProductGrid';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
@@ -8,9 +9,19 @@ function ShopPage() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  // Local UI state for filtering
-  const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('All');
+
+  // Search and category live in the URL (e.g. /shop?category=Hoodies&q=halo)
+  // so filtered views can be bookmarked, shared, and work with the back button.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get('q') || '';
+  const category = searchParams.get('category') || 'All';
+
+  const updateParam = (key, value, emptyValue = '') => {
+    const next = new URLSearchParams(searchParams);
+    if (value && value !== emptyValue) next.set(key, value);
+    else next.delete(key);
+    setSearchParams(next, { replace: true });
+  };
 
   const loadProducts = useCallback(async () => {
     setLoading(true);
@@ -47,13 +58,13 @@ function ShopPage() {
           placeholder="Search products..."
           aria-label="Search products"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => updateParam('q', e.target.value)}
         />
         <select
           className="input"
           aria-label="Filter by category"
           value={category}
-          onChange={(e) => setCategory(e.target.value)}
+          onChange={(e) => updateParam('category', e.target.value, 'All')}
         >
           {categories.map((cat) => (
             <option key={cat} value={cat}>{cat}</option>
@@ -68,7 +79,12 @@ function ShopPage() {
       ) : visibleProducts.length === 0 ? (
         <p className="empty">No products match your search.</p>
       ) : (
-        <ProductGrid products={visibleProducts} />
+        <>
+          <p className="result-count" aria-live="polite">
+            {visibleProducts.length} {visibleProducts.length === 1 ? 'product' : 'products'}
+          </p>
+          <ProductGrid products={visibleProducts} />
+        </>
       )}
     </section>
   );

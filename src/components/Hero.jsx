@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 
 // Big banner at the top of the home page.
@@ -37,5 +38,15 @@ function Hero({ title, subtitle, ctaText, ctaLink, image, video, poster }) {
     </section>
   );
 }
+
+Hero.propTypes = {
+  title: PropTypes.string.isRequired,
+  subtitle: PropTypes.string,
+  ctaText: PropTypes.string.isRequired,
+  ctaLink: PropTypes.string.isRequired,
+  image: PropTypes.string,
+  video: PropTypes.string,
+  poster: PropTypes.string
+};
 
 export default Hero;

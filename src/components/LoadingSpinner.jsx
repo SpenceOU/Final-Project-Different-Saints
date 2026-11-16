@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 function LoadingSpinner({ message = 'Loading...' }) {
   return (
     <div className="loading" role="status">
@@ -6,5 +7,9 @@ function LoadingSpinner({ message = 'Loading...' }) {
     </div>
   );
 }
+
+LoadingSpinner.propTypes = {
+  message: PropTypes.string
+};
 
 export default LoadingSpinner;
