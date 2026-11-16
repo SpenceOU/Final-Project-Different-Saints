@@ -81,9 +81,10 @@ No API keys or `.env` file are needed. Both APIs are public.
 npm test
 ```
 
-21 tests in `src/__tests__`:
+23 tests in `src/__tests__`:
 - `products.test.js`: HTML stripping, product normalizing, variant matching
 - `CartContext.test.jsx`: add, combine, update, remove, sessionStorage
+- `Hero.test.jsx`: title, button link, background image
 - `ProductCard.test.jsx`: renders title/price/image, link, Sold Out tag
 - `Header.test.jsx`: nav links, cart badge from context, mobile menu toggle
 - `ShopPage.test.jsx`: loading → products, search filter, error + retry
@@ -122,7 +123,7 @@ _Screenshots were taken with the sample product data._
 - Checkout is a placeholder button. Real checkout isn't part of the MVP.
 - If the Shopify store blocks the proxy request, the site shows sample products instead of live ones.
 - Currency rates load once when the page opens and aren't refreshed.
-- The hero is a solid black banner for now (no video yet).
+- The 3 non-hoodie sample products still use placeholder images.
 
 ## Future Plans (Final Submission)
 
