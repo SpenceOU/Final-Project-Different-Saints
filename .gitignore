@@ -1,0 +1,21 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies and builds
+node_modules
+dist
+dist-ssr
+coverage
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/*
+.idea
+.DS_Store
+*.local
