@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/shop-api/:path*", "destination": "https://differentsaints.com/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
