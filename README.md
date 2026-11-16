@@ -2,7 +2,7 @@
 
 A React single-page storefront for **Different Saints**, my clothing brand. Shoppers can browse the drop, filter products, pick a color and size, add items to a cart, and see prices in USD, CAD, EUR, or GBP.
 
-**Live site:** _add your Vercel URL here_
+**Live site:** https://final-project-different-saints.vercel.app/
 **Author:** Spencer Utomi, Villa Maria College (RIZE)
 
 ## Purpose
@@ -21,8 +21,8 @@ I wanted to build something I could actually use after this class. The site pull
 ## Setup
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
-cd YOUR-REPO
+git clone https://github.com/SpenceOU/Final-Project-Different-Saints.git
+cd Final-Project-Different-Saints
 npm install
 npm run dev
 ```
