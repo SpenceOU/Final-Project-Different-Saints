@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 function QuantitySelector({ quantity, onChange, label = 'Quantity' }) {
   return (
     <div className="quantity" role="group" aria-label={label}>
@@ -7,5 +8,11 @@ function QuantitySelector({ quantity, onChange, label = 'Quantity' }) {
     </div>
   );
 }
+
+QuantitySelector.propTypes = {
+  quantity: PropTypes.number.isRequired,
+  onChange: PropTypes.func.isRequired,
+  label: PropTypes.string
+};
 
 export default QuantitySelector;

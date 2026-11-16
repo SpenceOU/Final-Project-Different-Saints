@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 function ErrorMessage({ message, onRetry }) {
   return (
     <div className="error" role="alert">
@@ -9,5 +10,10 @@ function ErrorMessage({ message, onRetry }) {
     </div>
   );
 }
+
+ErrorMessage.propTypes = {
+  message: PropTypes.string.isRequired,
+  onRetry: PropTypes.func
+};
 
 export default ErrorMessage;

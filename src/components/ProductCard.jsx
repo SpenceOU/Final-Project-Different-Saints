@@ -1,3 +1,4 @@
+import { productShape } from '../utils/propShapes';
 import { Link } from 'react-router-dom';
 import { useCurrency } from '../contexts/CurrencyContext';
 
@@ -18,5 +19,9 @@ function ProductCard({ product }) {
     </Link>
   );
 }
+
+ProductCard.propTypes = {
+  product: productShape.isRequired
+};
 
 export default ProductCard;

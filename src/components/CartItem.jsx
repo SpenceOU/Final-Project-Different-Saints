@@ -1,3 +1,4 @@
+import { cartItemShape } from '../utils/propShapes';
 import { Link } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
 import { useCurrency } from '../contexts/CurrencyContext';
@@ -30,5 +31,9 @@ function CartItem({ item }) {
     </div>
   );
 }
+
+CartItem.propTypes = {
+  item: cartItemShape.isRequired
+};
 
 export default CartItem;

@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+import { productShape } from '../utils/propShapes';
 import ProductCard from './ProductCard';
 
 function ProductGrid({ products }) {
@@ -9,5 +11,9 @@ function ProductGrid({ products }) {
     </div>
   );
 }
+
+ProductGrid.propTypes = {
+  products: PropTypes.arrayOf(productShape).isRequired
+};
 
 export default ProductGrid;
