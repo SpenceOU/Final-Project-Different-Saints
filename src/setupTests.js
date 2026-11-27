@@ -6,6 +6,9 @@ window.scrollTo = vi.fn();
 
 // Tests should never call real APIs. Every fetch returns fake exchange rates.
 beforeEach(() => {
+  // Every test starts logged out with empty storage
+  localStorage.clear();
+  sessionStorage.clear();
   globalThis.fetch = vi.fn(() =>
     Promise.resolve({
       ok: true,
