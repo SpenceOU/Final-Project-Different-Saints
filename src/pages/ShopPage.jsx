@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import ProductGrid from '../components/ProductGrid';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
-import { getProducts } from '../services/productService';
+import { getProducts, isUsingSampleData } from '../services/productService';
 
 function ShopPage() {
   const [products, setProducts] = useState([]);
@@ -80,6 +80,11 @@ function ShopPage() {
         <p className="empty">No products match your search.</p>
       ) : (
         <>
+          {isUsingSampleData() && (
+            <p className="form-notice" role="status">
+              The live store couldn't be reached, so sample products are showing.
+            </p>
+          )}
           <p className="result-count" aria-live="polite">
             {visibleProducts.length} {visibleProducts.length === 1 ? 'product' : 'products'}
           </p>

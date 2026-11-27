@@ -37,10 +37,11 @@ function CartPage() {
             <span data-testid="cart-subtotal">{formatPrice(subtotal)}</span>
           </p>
           {ratesError && <p className="note">{ratesError}</p>}
-          <p className="note">Shipping and taxes are calculated at checkout.</p>
-          <button className="btn btn-full" disabled title="Checkout is coming in the final version">
-            Checkout (Coming Soon)
-          </button>
+          <p className="note">Shipping and taxes are calculated at checkout. You'll be asked to log in.</p>
+          {/* /checkout is protected: guests are sent to log in first, then come back here */}
+          <Link to="/checkout" className="btn btn-full">
+            Checkout
+          </Link>
           <button className="link-button" onClick={clearCart}>Clear cart</button>
         </aside>
       </div>
