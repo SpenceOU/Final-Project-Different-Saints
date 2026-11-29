@@ -35,10 +35,12 @@ describe('authService (mock backend)', () => {
 
   it('gives the same error for a wrong password and an unknown email', async () => {
     await register(withCsrf(TEST_USER));
-    const wrong = login(withCsrf({ email: TEST_USER.email, password: 'wrongpass1' }));
-    const unknown = login(withCsrf({ email: 'nobody@example.com', password: 'whatever1' }));
-    await expect(wrong).rejects.toThrow('Incorrect email or password.');
-    await expect(unknown).rejects.toThrow('Incorrect email or password.');
+    await expect(
+      login(withCsrf({ email: TEST_USER.email, password: 'wrongpass1' }))
+    ).rejects.toThrow('Incorrect email or password.');
+    await expect(
+      login(withCsrf({ email: 'nobody@example.com', password: 'whatever1' }))
+    ).rejects.toThrow('Incorrect email or password.');
   });
 
   it('rejects requests without a valid CSRF token', async () => {
