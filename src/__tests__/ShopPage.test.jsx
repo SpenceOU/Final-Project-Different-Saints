@@ -61,3 +61,14 @@ describe('ShopPage URL filters', () => {
     expect(await screen.findByText('No products match your search.')).toBeInTheDocument();
   });
 });
+
+describe('ShopPage sample data notice', () => {
+  beforeEach(() => vi.restoreAllMocks());
+
+  it('tells the shopper when sample products are showing', async () => {
+    vi.spyOn(productService, 'getProducts').mockResolvedValue(products);
+    vi.spyOn(productService, 'isUsingSampleData').mockReturnValue(true);
+    renderWithProviders(<ShopPage />);
+    expect(await screen.findByText(/sample products are showing/)).toBeInTheDocument();
+  });
+});

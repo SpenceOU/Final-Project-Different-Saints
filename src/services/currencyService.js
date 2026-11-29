@@ -1,5 +1,7 @@
 // Frankfurter API - free exchange rates, no API key needed
-const BASE_URL = 'https://api.frankfurter.app';
+import { config } from '../config/env';
+
+const BASE_URL = config.currencyApiUrl;
 
 export async function getExchangeRates(base = 'USD') {
   const response = await fetch(`${BASE_URL}/latest?from=${base}&to=CAD,EUR,GBP`);

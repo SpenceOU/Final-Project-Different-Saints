@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { getProducts, getProductByHandle, clearProductCache } from '../services/productService';
+import { getProducts, getProductByHandle, clearProductCache, isUsingSampleData } from '../services/productService';
 
 const shopifyResponse = {
   products: [
@@ -25,7 +25,10 @@ describe('productService', () => {
   it('loads and normalizes products from the store', async () => {
     globalThis.fetch = vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(shopifyResponse) }));
     const products = await getProducts();
-    expect(fetch).toHaveBeenCalledWith('/shop-api/products.json?limit=250');
+    expect(fetch).toHaveBeenCalledWith(
+      '/shop-api/products.json?limit=250',
+      expect.objectContaining({ signal: expect.any(AbortSignal) })
+    );
     expect(products[0]).toMatchObject({ title: 'Live Hoodie', price: 120, description: 'From Shopify' });
   });
 
@@ -45,5 +48,49 @@ describe('productService', () => {
   it('returns null for a handle that does not exist', async () => {
     globalThis.fetch = vi.fn(() => Promise.reject(new Error('offline')));
     expect(await getProductByHandle('nope')).toBeNull();
+  });
+});
+
+describe('productService edge cases', () => {
+  beforeEach(() => {
+    clearProductCache();
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
+  it('falls back when the store returns broken JSON', async () => {
+    globalThis.fetch = vi.fn(() =>
+      Promise.resolve({ ok: true, json: () => Promise.reject(new SyntaxError('Unexpected token <')) })
+    );
+    const products = await getProducts();
+    expect(isUsingSampleData()).toBe(true);
+    expect(products.length).toBeGreaterThan(0);
+  });
+
+  it('falls back when the store returns an empty product list', async () => {
+    globalThis.fetch = vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ products: [] }) }));
+    await getProducts();
+    expect(isUsingSampleData()).toBe(true);
+  });
+
+  it('gives up and falls back when the store is too slow', async () => {
+    vi.useFakeTimers();
+    globalThis.fetch = vi.fn(
+      (url, { signal }) =>
+        new Promise((resolve, reject) => {
+          signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
+        })
+    );
+    const pending = getProducts();
+    await vi.advanceTimersByTimeAsync(8000);
+    const products = await pending;
+    vi.useRealTimers();
+    expect(isUsingSampleData()).toBe(true);
+    expect(products.some((p) => p.handle === 'halo-zip-up')).toBe(true);
+  });
+
+  it('reports live data when the store works', async () => {
+    globalThis.fetch = vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(shopifyResponse) }));
+    await getProducts();
+    expect(isUsingSampleData()).toBe(false);
   });
 });

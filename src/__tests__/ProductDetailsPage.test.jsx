@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { screen, render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from '../contexts/AuthContext';
 import { CurrencyProvider } from '../contexts/CurrencyContext';
 import { CartProvider } from '../contexts/CartContext';
 import ProductDetailsPage from '../pages/ProductDetailsPage';
@@ -14,6 +15,7 @@ const halo = normalizeProduct(fallbackProducts[0]);
 
 function renderDetails(handle) {
   return render(
+    <AuthProvider>
     <CurrencyProvider>
       <CartProvider>
         <MemoryRouter initialEntries={[`/shop/${handle}`]}>
@@ -24,6 +26,7 @@ function renderDetails(handle) {
         </MemoryRouter>
       </CartProvider>
     </CurrencyProvider>
+    </AuthProvider>
   );
 }
 
